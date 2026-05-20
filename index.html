@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos da Matemática</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --surface: #1a1815;
+    --surface2: #242018;
+    --border: #2e2a22;
+    --accent: #e8a020;
+    --accent2: #c45c1a;
+    --text: #e8e0d0;
+    --text-muted: #8a7f6e;
+    --text-dim: #5a5242;
+    --green: #4a9e6a;
+    --red: #c45050;
+    --blue: #4a7eb5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 2rem;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    padding: 1rem 0;
+    white-space: nowrap;
+  }
+  nav { display: flex; gap: 0; flex: 1; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted);
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.92rem;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  nav button:hover { color: var(--text); }
+  nav button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── MAIN ─── */
+  main { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* ─── TAB PANELS ─── */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── SECTION TITLES ─── */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.15;
+    margin-bottom: .4rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2.5rem 0 .8rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  h2:first-of-type { margin-top: 1.5rem; border-top: none; }
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 1.5rem 0 .5rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    font-size: .8rem;
+  }
+  p { margin-bottom: 1rem; color: var(--text); }
+  .lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.8rem;
+  }
+
+  /* ─── CALLOUT BOXES ─── */
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.4rem 0;
+  }
+  .box.blue { border-left-color: var(--blue); }
+  .box.green { border-left-color: var(--green); }
+  .box strong { color: var(--accent); }
+
+  /* ─── FORMULA DISPLAY ─── */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .9rem 1.4rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--accent);
+    overflow-x: auto;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .8rem;
+    margin: 1rem 0;
+  }
+  .formula-grid .formula { margin: 0; font-size: .88rem; }
+
+  /* ─── TABLE ─── */
+  .truth-table {
+    width: 100%; border-collapse: collapse;
+    margin: 1rem 0; font-size: .9rem;
+  }
+  .truth-table th {
+    background: var(--surface2); color: var(--accent);
+    padding: .6rem 1rem; text-align: center;
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .truth-table td {
+    padding: .5rem 1rem; text-align: center;
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+  }
+  .truth-table tr:nth-child(even) td { background: var(--surface); }
+  .v { color: var(--green); }
+  .f { color: var(--red); }
+
+  /* ─── SUBJECT SELECTOR ─── */
+  .subject-tabs { display: flex; gap: .6rem; margin-bottom: 2rem; }
+  .subject-tab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: .5rem 1.2rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: .88rem;
+    transition: all .2s;
+  }
+  .subject-tab.active, .subject-tab:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ─── EXERCISE CARD ─── */
+  .exercise {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 1.2rem;
+    transition: border-color .2s;
+  }
+  .exercise:hover { border-color: var(--text-dim); }
+  .exercise-header {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .exercise-num {
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: .85rem;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+  .exercise-text { font-size: .95rem; flex: 1; }
+  .options { display: flex; flex-direction: column; gap: .45rem; margin-top: .8rem; }
+  .option {
+    display: flex; gap: .7rem; align-items: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .55rem .9rem;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: .9rem;
+  }
+  .option:hover { border-color: var(--accent); }
+  .option.selected { border-color: var(--blue); background: #1a2535; }
+  .option.correct { border-color: var(--green); background: #152215; }
+  .option.wrong { border-color: var(--red); background: #251515; }
+  .option-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--text-muted);
+    padding-top: .05rem;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .option.correct .option-letter { color: var(--green); }
+  .option.wrong .option-letter { color: var(--red); }
+
+  .check-btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 3px;
+    padding: .5rem 1.2rem;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity .2s;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    font-family: 'Source Serif 4', serif;
+  }
+  .check-btn:hover { opacity: .85; }
+  .check-btn:disabled { opacity: .4; cursor: default; }
+  .feedback {
+    margin-top: .8rem; padding: .7rem 1rem;
+    border-radius: 4px; font-size: .88rem;
+    display: none;
+  }
+  .feedback.correct { background: #152215; color: var(--green); border: 1px solid var(--green); }
+  .feedback.wrong { background: #251515; color: #e07070; border: 1px solid var(--red); }
+  .feedback.show { display: block; }
+
+  /* ─── SCORE BAR ─── */
+  .score-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .score-label { font-size: .82rem; color: var(--text-muted); }
+  .score-progress { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .score-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .5s ease; }
+
+  /* ─── GABARITO ─── */
+  .gabarito-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+  }
+  .gabarito-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background: var(--surface2);
+    transition: background .2s;
+  }
+  .gabarito-header:hover { background: var(--border); }
+  .gabarito-num {
+    background: var(--accent2);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: .82rem;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .gabarito-q { flex: 1; font-size: .9rem; color: var(--text-muted); }
+  .gabarito-answer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--green);
+    border: 1px solid var(--green);
+    border-radius: 3px;
+    padding: .2rem .6rem;
+  }
+  .chevron { color: var(--text-dim); transition: transform .3s; font-size: .85rem; }
+  .gabarito-body {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: none;
+    font-size: .92rem;
+  }
+  .gabarito-body.open { display: block; }
+  .gabarito-body .step {
+    display: flex; gap: .8rem;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .gabarito-body .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #000;
+    font-size: .7rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: .2rem;
+  }
+  .step-text { flex: 1; line-height: 1.6; }
+  .step-text .math {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    color: var(--accent);
+    padding: .1rem .4rem;
+    border-radius: 3px;
+    font-size: .85em;
+  }
+
+  /* MISC */
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  .tag {
+    display: inline-block;
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    border-radius: 2px;
+    padding: .15rem .5rem;
+    margin-bottom: .8rem;
+  }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 1.9rem; }
+    nav button { padding: 1rem .8rem; font-size: .8rem; }
+    .formula-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── PRINT STYLES ─── */
+  @media print {
+    body { background: white; color: black; font-size: 12pt; }
+    header, nav, .score-bar, .subject-tabs, .check-btn, .feedback, .logo, .lead { display: none !important; }
+    main { max-width: 100%; padding: 0; margin: 0; }
+
+    /* Show only the active panel */
+    .panel { display: none !important; }
+    .panel.active { display: block !important; }
+
+    h1 { color: black; text-align: center; margin-bottom: 2rem; }
+
+    /* Exercises Styles */
+    .exercise {
+      border: none;
+      border-bottom: 1px solid #ccc;
+      padding: 1rem 0;
+      background: none;
+      margin-bottom: 2rem;
+      page-break-inside: avoid;
+    }
+    .exercise-num { background: #000; color: #fff; }
+    .option {
+      border: none;
+      background: none;
+      padding: 4px 0;
+      cursor: default;
+    }
+    .option::before { content: '[ ] '; }
+    .option-letter { color: black; }
+    .option.selected, .option.correct, .option.wrong {
+      border: none;
+      background: none;
+    }
+
+    /* Gabarito Styles */
+    .gabarito-card {
+      border: 1px solid #ccc;
+      margin-bottom: 1.5rem;
+      background: none;
+      page-break-inside: avoid;
+    }
+    .gabarito-header {
+      background: none !important;
+      color: black !important;
+      border-bottom: 1px solid #eee;
+      padding: 0.5rem !important;
+    }
+    .gabarito-num { background: #000; color: #fff; }
+    .gabarito-q { color: black !important; }
+    .gabarito-answer {
+      color: black !important;
+      border: 1px solid black !important;
+      background: none !important;
+    }
+    .chevron { display: none !important; }
+    .gabarito-body {
+      display: block !important;
+      padding: 1rem !important;
+      border-top: none !important;
+      color: black !important;
+    }
+    .gabarito-body p { color: black !important; }
+    .step {
+      border-bottom: 1px solid #eee !important;
+      color: black !important;
+    }
+    .step-num { background: #000; color: #fff; }
+    .step-text { color: black !important; }
+    .step-text .math {
+      background: #eee !important;
+      color: black !important;
+      border: 1px solid #ccc;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">∑ Fundamentos</div>
+  <nav>
+    <button class="active" onclick="showTab('conteudo')">Conteúdo</button>
+    <button onclick="showTab('exercicios')">Exercícios</button>
+    <button onclick="showTab('gabarito')">Gabarito</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════ CONTEÚDO ══════════════════════════════════ -->
+<div class="panel active" id="panel-conteudo">
+
+  <!-- POTENCIAÇÃO -->
+  <div class="tag">Módulo 5</div>
+  <h1>Potenciação</h1>
+  <p class="lead">Tudo o que você precisa saber sobre exponenciação: definição, propriedades e aplicações reais.</p>
+
+  <h2>O que é Potenciação?</h2>
+  <p>Imagine que você precisa multiplicar o mesmo número várias vezes. Em vez de escrever tudo, a potenciação oferece um atalho elegante:</p>
+  <div class="formula">aⁿ = a × a × a × … × a  (n fatores)</div>
+  <p>Aqui, <strong>a</strong> é a <em>base</em> (o número que se repete) e <strong>n</strong> é o <em>expoente</em> (quantas vezes ele aparece). Lemos "a elevado à n-ésima potência".</p>
+
+  <div class="box">
+    <strong>Exemplo concreto:</strong> R$ 1.000 aplicados numa poupança de 10% ao ano por 5 anos geram um montante de 1.000 × (1,1)⁵. O expoente 5 representa os cinco anos de juros compostos.
+  </div>
+
+  <h2>Propriedades Essenciais</h2>
+  <p>Conhecer as propriedades é o que permite simplificar cálculos difíceis de forma eficiente.</p>
+
+  <h3>Expoentes Inteiros Positivos</h3>
+  <div class="formula-grid">
+    <div class="formula">aᵐ · aⁿ = aᵐ⁺ⁿ</div>
+    <div class="formula">aᵐ / aⁿ = aᵐ⁻ⁿ  (a≠0)</div>
+    <div class="formula">(ab)ᵐ = aᵐbᵐ</div>
+    <div class="formula">(a/b)ᵐ = aᵐ/bᵐ  (b≠0)</div>
+    <div class="formula">(aᵐ)ⁿ = aᵐⁿ</div>
+  </div>
+
+  <div class="box blue">
+    <strong>Como lembrar:</strong> Multiplicação de mesma base → <em>soma</em> os expoentes. Divisão de mesma base → <em>subtrai</em>. Potência de potência → <em>multiplica</em>.
+  </div>
+
+  <h3>Expoente Nulo</h3>
+  <p>Para qualquer número real <strong>a ≠ 0</strong>:</p>
+  <div class="formula">a⁰ = 1</div>
+  <p><em>Por quê?</em> Porque aᵐ / aᵐ = aᵐ⁻ᵐ = a⁰, e qualquer número dividido por ele mesmo é 1. Note que 0⁰ não é definido.</p>
+
+  <h3>Expoentes Negativos</h3>
+  <p>Um expoente negativo indica o inverso (recíproco) da potência positiva:</p>
+  <div class="formula-grid">
+    <div class="formula">a⁻ⁿ = 1 / aⁿ  (a≠0)</div>
+    <div class="formula">(a/b)⁻ⁿ = (b/a)ⁿ</div>
+  </div>
+  <div class="box">
+    <strong>Exemplo financeiro:</strong> O valor presente de R$ 10.000 recebidos em 7 anos com taxa de 9% ao ano é <span style="font-family:monospace;color:var(--accent)">10.000 × (1,09)⁻⁷</span>. O expoente negativo "traz" o valor para o presente.
+  </div>
+
+  <h3>Regras Completas para Todos os Inteiros</h3>
+  <div class="formula-grid">
+    <div class="formula">1. aᵐ · aⁿ = aᵐ⁺ⁿ</div>
+    <div class="formula">2. aᵐ / aⁿ = aᵐ⁻ⁿ</div>
+    <div class="formula">3. (ab)ᵐ = aᵐbᵐ</div>
+    <div class="formula">4. (aᵐ)ⁿ = aᵐⁿ</div>
+    <div class="formula">5. (a/b)ᵐ = aᵐ/bᵐ</div>
+    <div class="formula">6. a⁰ = 1</div>
+    <div class="formula">7. a⁻ⁿ = 1/aⁿ</div>
+    <div class="formula">8. (a/b)⁻ⁿ = (b/a)ⁿ</div>
+  </div>
+
+  <h2>Aplicação: Descongelamento de Carnes</h2>
+  <p>O número de bactérias B após t horas de descongelamento cresce segundo: <span class="formula" style="display:inline;padding:.2rem .5rem">B(t) = t³</span></p>
+  <p>Se o limite é 512 bactérias, qual o tempo máximo? Precisamos resolver t³ ≤ 512, ou seja, t ≤ ∛512 = 8. <strong>Resposta: até 8 horas.</strong></p>
+
+  <hr>
+
+  <!-- LÓGICA -->
+  <div class="tag">Módulo 6</div>
+  <h1 style="margin-top:.5rem">Lógica Matemática</h1>
+  <p class="lead">A matemática como linguagem do raciocínio: proposições, conectivos, teoremas e provas.</p>
+
+  <h2>O que é Lógica Matemática?</h2>
+  <p>A lógica matemática surgiu com Aristóteles (~300 a.C.) e é a arte de argumentar de forma precisa. Ela organiza o raciocínio por meio de <strong>proposições</strong> — afirmações que são verdadeiras ou falsas, mas nunca ambos.</p>
+
+  <div class="box">
+    <strong>Exemplos de proposições:</strong><br>
+    ✓ "A Terra é redonda." → <span style="color:var(--green)">Verdadeira</span><br>
+    ✓ "1/4 = 0,25" → <span style="color:var(--green)">Verdadeira</span><br>
+    ✗ "O Brasil fica na América do Norte." → <span style="color:var(--red)">Falsa</span><br>
+    ✗ "√3 = 1" → <span style="color:var(--red)">Falsa</span>
+  </div>
+
+  <h2>Os Três Pilares da Matemática</h2>
+  <div class="formula-grid">
+    <div class="box" style="margin:0">
+      <strong>Definição</strong><br>
+      <small>Especifica com precisão um conceito.</small>
+    </div>
+    <div class="box" style="margin:0">
+      <strong>Teorema</strong><br>
+      <small>Afirmação verdadeira com prova.</small>
+    </div>
+    <div class="box" style="margin:0">
+      <strong>Prova</strong><br>
+      <small>Demonstra a verdade de forma irrefutável.</small>
+    </div>
+  </div>
+
+  <h2>Conectivos Lógicos</h2>
+
+  <h3>Se... Então (Condicional)</h3>
+  <p>"Se A, então B" — A é a <em>hipótese</em>, B é a <em>conclusão</em>. A afirmação só é falsa quando A é verdadeira e B é falsa.</p>
+  <table class="truth-table">
+    <tr><th>A</th><th>B</th><th>Se A, então B</th></tr>
+    <tr><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+    <tr><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+    <tr><td class="f">F</td><td class="v">V</td><td class="v">V</td></tr>
+    <tr><td class="f">F</td><td class="f">F</td><td class="v">V</td></tr>
+  </table>
+
+  <h3>E (Conjunção)</h3>
+  <p>"A e B" — Só é verdadeira quando <strong>ambas</strong> A e B são verdadeiras.</p>
+  <table class="truth-table">
+    <tr><th>A</th><th>B</th><th>A e B</th></tr>
+    <tr><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+    <tr><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+    <tr><td class="f">F</td><td class="v">V</td><td class="f">F</td></tr>
+    <tr><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr>
+  </table>
+
+  <h3>Ou (Disjunção)</h3>
+  <p>"A ou B" — Verdadeira quando <strong>pelo menos uma</strong> das condições é verdadeira.</p>
+  <table class="truth-table">
+    <tr><th>A</th><th>B</th><th>A ou B</th></tr>
+    <tr><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+    <tr><td class="v">V</td><td class="f">F</td><td class="v">V</td></tr>
+    <tr><td class="f">F</td><td class="v">V</td><td class="v">V</td></tr>
+    <tr><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr>
+  </table>
+
+  <h3>Não (Negação)</h3>
+  <p>"Não A" — Inverte o valor lógico de A.</p>
+  <table class="truth-table" style="width:220px">
+    <tr><th>A</th><th>Não A</th></tr>
+    <tr><td class="v">V</td><td class="f">F</td></tr>
+    <tr><td class="f">F</td><td class="v">V</td></tr>
+  </table>
+
+  <h2>Tipos de Prova</h2>
+
+  <h3>Prova por Exaustão</h3>
+  <p>Verificamos todos os casos possíveis. Útil quando o conjunto é <strong>finito e pequeno</strong>. Ex: provar que todo inteiro entre 1–12 divisível por 4 também é divisível por 2 — basta checar os casos 4, 8 e 12.</p>
+
+  <h3>Prova por Postulados / Direta</h3>
+  <p>Parte de axiomas aceitos e deduz a conclusão por etapas lógicas. Muito mais eficiente para conjuntos infinitos.</p>
+  <div class="box green">
+    <strong>Exemplo:</strong> Provar que "a soma de dois inteiros pares é par".<br>
+    Se x = 2k e y = 2l, então x + y = 2k + 2l = 2(k+l). Como k+l ∈ ℤ, o resultado é par. ✓
+  </div>
+
+  <h3>Prova por Contradição</h3>
+  <p>Assume-se que a negação da afirmação é verdadeira e deriva-se uma contradição, provando que a afirmação original deve ser verdadeira.</p>
+
+  <h2>Diagramas de Venn</h2>
+  <p>Ferramenta gráfica para representar conjuntos e resolver problemas. A interseção (∩) mostra elementos em comum; a união (∪) reúne todos os elementos.</p>
+  <div class="box">
+    <strong>Dica prática:</strong> Sempre comece pelo centro (interseção de todos os conjuntos) e vá para fora, subtraindo os já contados. Isso evita contar elementos em duplicata.
+  </div>
+
+</div><!-- /panel-conteudo -->
+
+
+<!-- ══════════════════════════════════ EXERCÍCIOS ══════════════════════════════════ -->
+<div class="panel" id="panel-exercicios">
+
+  <h1 id="exer-title">Exercícios: Potenciação</h1>
+  <p class="lead">Selecione o módulo e responda. Você recebe feedback imediato após cada questão.</p>
+
+  <div class="subject-tabs">
+    <button class="subject-tab active" onclick="showSubject('pot')">Potenciação</button>
+    <button class="subject-tab" onclick="showSubject('log')">Lógica Matemática</button>
+    <button class="subject-tab" onclick="window.print()" style="background: var(--blue); color: white; border-color: var(--blue);">Imprimir Exercícios</button>
+  </div>
+
+  <div class="score-bar">
+    <div>
+      <div class="score-display" id="score-num">0</div>
+      <div class="score-label">acertos</div>
+    </div>
+    <div>
+      <div class="score-display" id="score-total" style="color:var(--text-muted);font-size:1.4rem">/0</div>
+      <div class="score-label">respondidas</div>
+    </div>
+    <div class="score-progress">
+      <div class="score-fill" id="score-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- POTENCIAÇÃO EXERCISES -->
+  <div id="exer-pot">
+  </div>
+
+  <!-- LÓGICA EXERCISES -->
+  <div id="exer-log" style="display:none">
+  </div>
+
+</div><!-- /panel-exercicios -->
+
+
+<!-- ══════════════════════════════════ GABARITO ══════════════════════════════════ -->
+<div class="panel" id="panel-gabarito">
+
+  <h1 id="gab-title">Gabarito Comentado: Potenciação</h1>
+  <p class="lead">Clique em cada questão para ver a solução detalhada passo a passo.</p>
+
+  <div class="subject-tabs">
+    <button class="subject-tab active" onclick="showGabarito('pot')">Potenciação</button>
+    <button class="subject-tab" onclick="showGabarito('log')">Lógica Matemática</button>
+    <button class="subject-tab" onclick="window.print()" style="background: var(--blue); color: white; border-color: var(--blue);">Imprimir Gabarito</button>
+  </div>
+
+  <div id="gab-pot"></div>
+  <div id="gab-log" style="display:none"></div>
+
+</div>
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+
+const exercisesPot = [
+  {
+    q: "Qual é o resultado de 2³ × 2⁴?",
+    opts: ["2⁷ = 128", "2¹² = 4096", "4⁷", "2¹ = 2"],
+    answer: 0,
+    explain: [
+      { s: "Identificar a propriedade", t: "Multiplicação de potências de mesma base: <span class='math'>aᵐ · aⁿ = aᵐ⁺ⁿ</span>" },
+      { s: "Somar os expoentes", t: "2³ · 2⁴ = <span class='math'>2³⁺⁴ = 2⁷</span>" },
+      { s: "Calcular", t: "2⁷ = 2 × 2 × 2 × 2 × 2 × 2 × 2 = <span class='math'>128</span>" }
+    ]
+  },
+  {
+    q: "Simplifique: 5⁶ ÷ 5⁴",
+    opts: ["5²⁴", "5² = 25", "1¹⁰ = 1", "5¹⁰"],
+    answer: 1,
+    explain: [
+      { s: "Propriedade da divisão", t: "Mesma base: <span class='math'>aᵐ / aⁿ = aᵐ⁻ⁿ</span>" },
+      { s: "Subtrair expoentes", t: "5⁶ / 5⁴ = <span class='math'>5⁶⁻⁴ = 5²</span>" },
+      { s: "Resultado", t: "5² = <span class='math'>25</span>" }
+    ]
+  },
+  {
+    q: "Qual o valor de 7⁰?",
+    opts: ["0", "7", "1", "Indefinido"],
+    answer: 2,
+    explain: [
+      { s: "Propriedade do expoente nulo", t: "Para qualquer <span class='math'>a ≠ 0</span>, temos <span class='math'>a⁰ = 1</span>" },
+      { s: "Justificativa", t: "aᵐ / aᵐ = aᵐ⁻ᵐ = a⁰, e qualquer número dividido por si mesmo é 1" },
+      { s: "Resposta", t: "7⁰ = <span class='math'>1</span>" }
+    ]
+  },
+  {
+    q: "O que é igual a 3⁻²?",
+    opts: ["-9", "-6", "1/9", "9"],
+    answer: 2,
+    explain: [
+      { s: "Definição de expoente negativo", t: "<span class='math'>a⁻ⁿ = 1/aⁿ</span> (para a ≠ 0)" },
+      { s: "Aplicar", t: "3⁻² = <span class='math'>1/3² = 1/9</span>" },
+      { s: "Resultado", t: "1/9 ≈ 0,111..." }
+    ]
+  },
+  {
+    q: "Simplifique: (2³)⁴",
+    opts: ["2⁷", "2¹²", "8⁴", "2⁴³"],
+    answer: 1,
+    explain: [
+      { s: "Potência de potência", t: "Propriedade: <span class='math'>(aᵐ)ⁿ = aᵐⁿ</span>" },
+      { s: "Multiplicar os expoentes", t: "(2³)⁴ = <span class='math'>2³ˣ⁴ = 2¹²</span>" },
+      { s: "Resultado", t: "2¹² = <span class='math'>4.096</span>" }
+    ]
+  },
+  {
+    q: "Capital de R$20.000 a 1% ao mês por 6 meses. Qual o montante? Use M = C(1+i)ᵗ",
+    opts: ["R$21.200,00", "R$21.230,40", "R$20.200,00", "R$22.000,00"],
+    answer: 1,
+    explain: [
+      { s: "Identificar variáveis", t: "C = 20.000, i = 0,01, t = 6" },
+      { s: "Aplicar a fórmula", t: "M = 20.000 × <span class='math'>(1 + 0,01)⁶ = 20.000 × (1,01)⁶</span>" },
+      { s: "Calcular (1,01)⁶", t: "(1,01)⁶ ≈ <span class='math'>1,06152</span>" },
+      { s: "Resultado final", t: "M = 20.000 × 1,06152 ≈ <span class='math'>R$21.230,40</span>" }
+    ]
+  },
+  {
+    q: "Simplifique (3x²y³)⁴:",
+    opts: ["81x⁸y¹²", "12x⁶y⁷", "3x⁸y¹²", "81x²y³"],
+    answer: 0,
+    explain: [
+      { s: "Distribuir o expoente", t: "<span class='math'>(3x²y³)⁴ = 3⁴ · (x²)⁴ · (y³)⁴</span>" },
+      { s: "Calcular cada parte", t: "3⁴ = 81; (x²)⁴ = x⁸; (y³)⁴ = y¹²" },
+      { s: "Resultado", t: "<span class='math'>81x⁸y¹²</span>" }
+    ]
+  },
+  {
+    q: "Uma máquina vale V = 100.000 × 0,9ᵗ reais. Qual o valor após 5 anos?",
+    opts: ["R$90.000,00", "R$59.049,00", "R$50.000,00", "R$45.000,00"],
+    answer: 1,
+    explain: [
+      { s: "Substituir t = 5", t: "V = 100.000 × <span class='math'>0,9⁵</span>" },
+      { s: "Calcular 0,9⁵", t: "0,9⁵ = 0,9 × 0,9 × 0,9 × 0,9 × 0,9 = <span class='math'>0,59049</span>" },
+      { s: "Resultado", t: "V = 100.000 × 0,59049 = <span class='math'>R$59.049,00</span>" }
+    ]
+  },
+  {
+    q: "Qual é o resultado de x⁻² · x⁵?",
+    opts: ["x³", "x⁻¹⁰", "x⁻³", "x⁷"],
+    answer: 0,
+    explain: [
+      { s: "Mesma base, multiplicação", t: "Aplica-se <span class='math'>xᵐ · xⁿ = xᵐ⁺ⁿ</span>" },
+      { s: "Somar os expoentes", t: "x⁻² · x⁵ = <span class='math'>x⁻²⁺⁵ = x³</span>" },
+      { s: "Resultado", t: "<span class='math'>x³</span>" }
+    ]
+  },
+  {
+    q: "Produção mensal: P = 200 – 180 × 9⁻⁰'⁰⁵ᵗ. Após 10 meses (use 9⁻⁰'⁵ = 1/3):",
+    opts: ["200 t", "180 t", "140 t", "100 t"],
+    answer: 2,
+    explain: [
+      { s: "Substituir t = 10", t: "P = 200 – 180 × <span class='math'>9⁻⁰'⁰⁵ˣ¹⁰ = 200 – 180 × 9⁻⁰'⁵</span>" },
+      { s: "Calcular 9⁻⁰'⁵", t: "9⁻⁰'⁵ = 1/9⁰'⁵ = 1/√9 = <span class='math'>1/3</span>" },
+      { s: "Substituir", t: "P = 200 – 180 × (1/3) = 200 – 60 = <span class='math'>140 toneladas</span>" }
+    ]
+  }
+];
+
+const exercisesLog = [
+  {
+    q: "Um argumento é formado por premissas que levam a uma ___:",
+    opts: ["Hipótese", "Axioma", "Conclusão", "Teorema"],
+    answer: 2,
+    explain: [
+      { s: "Definição", t: "Um argumento consiste em uma ou mais <strong>premissas</strong> e uma <strong>conclusão</strong>" },
+      { s: "Estrutura", t: "As premissas são as razões (evidências); a conclusão é o que se deduz delas" },
+      { s: "Exemplo", t: "'Pedro é inteligente e estuda muito; todos assim são aprovados. Logo, Pedro será aprovado.' A conclusão é: <span class='math'>Pedro será aprovado</span>" }
+    ]
+  },
+  {
+    q: "Na afirmação 'Se A, então B': em qual situação ela é FALSA?",
+    opts: ["A falsa, B verdadeira", "A verdadeira, B verdadeira", "A verdadeira, B falsa", "A falsa, B falsa"],
+    answer: 2,
+    explain: [
+      { s: "Regra do condicional", t: "'Se A, então B' só é falsa quando A é verdadeira e B é falsa" },
+      { s: "Intuição", t: "Se a hipótese se cumpriu (A verdadeiro) mas a conclusão não (B falso), a promessa foi quebrada" },
+      { s: "Tabela resumo", t: "V→V: Verdadeiro | V→F: <span class='math'>FALSO</span> | F→V: Verdadeiro | F→F: Verdadeiro" }
+    ]
+  },
+  {
+    q: "Qual alternativa contém a definição CORRETA de teorema?",
+    opts: ["Afirmação aceita sem prova", "Afirmação falsa", "Afirmação verdadeira que podemos provar", "Afirmação sobre a qual não há certeza"],
+    answer: 2,
+    explain: [
+      { s: "Definição formal", t: "Teorema é uma afirmação declarativa sobre matemática para a qual existe uma prova" },
+      { s: "Distinguir de conjetura", t: "Conjetura = afirmação sem prova ainda confirmada. Postulado = aceito sem prova como ponto de partida" },
+      { s: "Exemplo", t: "'A soma de dois inteiros pares é par' — é um teorema porque há prova algébrica" }
+    ]
+  },
+  {
+    q: "A afirmação 'A ou B' é verdadeira quando:",
+    opts: ["Apenas A é verdadeira", "Apenas B é verdadeira", "Ambas são verdadeiras", "Ao menos uma delas é verdadeira"],
+    answer: 3,
+    explain: [
+      { s: "Disjunção em matemática", t: "O 'ou' matemático é inclusivo: verdadeiro se A ou B ou ambas forem verdadeiras" },
+      { s: "Único caso falso", t: "É falsa apenas quando <span class='math'>A e B são ambas falsas</span>" },
+      { s: "Diferença da linguagem cotidiana", t: "No dia a dia, 'ou' é exclusivo ('café ou chá?'). Em lógica, é inclusivo" }
+    ]
+  },
+  {
+    q: "Qual método de prova analisa TODOS os casos possíveis de um conjunto finito?",
+    opts: ["Indução matemática", "Prova por contradição", "Prova por exaustão", "Prova direta"],
+    answer: 2,
+    explain: [
+      { s: "Definição", t: "Prova por exaustão: verifica todos os casos possíveis para a conjetura" },
+      { s: "Limitação", t: "Só é viável quando o número de casos é <span class='math'>finito e pequeno</span>" },
+      { s: "Quando preferir outra", t: "Para os 100 primeiros ímpares, exaustão é trabalhosa. Melhor usar a fórmula Sₙ = n² (prova por postulados)" }
+    ]
+  },
+  {
+    q: "Considere A: '2 é ímpar' e B: 'triângulo tem 3 lados'. O que é verdadeiro?",
+    opts: ["'A e B' é verdadeira", "'Não A' é falsa", "'A ou B' é falsa", "'Não A' é verdadeira"],
+    answer: 3,
+    explain: [
+      { s: "Avaliar A e B", t: "A = '2 é ímpar' → <span class='math'>Falsa</span>. B = 'triângulo tem 3 lados' → Verdadeira" },
+      { s: "Calcular 'Não A'", t: "Não A = negação de A = negação de (falso) = <span class='math'>Verdadeira</span>" },
+      { s: "Verificar as outras", t: "'A e B' = F∧V = Falsa. 'A ou B' = F∨V = Verdadeira. Apenas 'Não A' = Verdadeira ✓" }
+    ]
+  },
+  {
+    q: "Uma operação: a(+)b = a + b + 1. Quanto vale 3(+)9 + 2(+)0?",
+    opts: ["16", "14", "15", "13"],
+    answer: 2,
+    explain: [
+      { s: "Calcular 3(+)9", t: "3(+)9 = 3 + 9 + 1 = <span class='math'>13</span>" },
+      { s: "Calcular 2(+)0", t: "2(+)0 = 2 + 0 + 1 = <span class='math'>3</span>" },
+      { s: "Somar os resultados", t: "13 + 3 = <span class='math'>15</span> (o + entre os dois é a soma normal)" }
+    ]
+  },
+  {
+    q: "Postulados (ou axiomas) são sentenças que:",
+    opts: ["Precisam ser provadas", "São consideradas falsas", "São aceitas como verdadeiras sem prova", "São equivalentes a conjeturas"],
+    answer: 2,
+    explain: [
+      { s: "Definição", t: "Postulado é uma afirmação aceita como verdadeira sem qualquer prova, usada como ponto de partida" },
+      { s: "Exemplos clássicos", t: "'Existem infinitos pontos numa reta'; 'Dois pontos determinam uma reta' (Euclides)" },
+      { s: "Importância", t: "Todo sistema matemático precisa começar com postulados; sem eles, não há como provar nada" }
+    ]
+  },
+  {
+    q: "Em pesquisa com 400 alunos: 150 só fazem exercícios, 240 assistem videoaulas, 60 fazem ambos. Quantos assistem videoaulas MAS NÃO fazem exercícios?",
+    opts: ["10", "40", "180", "240"],
+    answer: 2,
+    explain: [
+      { s: "Identificar dados", t: "Total videoaulas = 240. Dos que assistem, 60 também fazem exercícios" },
+      { s: "Subtrair interseção", t: "Só videoaulas = 240 – 60 = <span class='math'>180</span>" },
+      { s: "Verificar", t: "Só exercícios (150) + Só vídeo (180) + Ambos (60) = 390. Nenhuma das duas = 400 – 390 = 10" }
+    ]
+  },
+  {
+    q: "Prova por contradição funciona:",
+    opts: ["Provando diretamente a afirmação", "Exaurindo todos os casos", "Assumindo a negação e chegando a um absurdo", "Usando apenas axiomas"],
+    answer: 2,
+    explain: [
+      { s: "Estratégia", t: "Supõe-se que a negação (¬A) é verdadeira e, a partir daí, deriva-se uma contradição" },
+      { s: "Conclusão", t: "Se ¬A leva a contradição, então ¬A é falsa, logo A deve ser <span class='math'>verdadeira</span>" },
+      { s: "Exemplo", t: "Para provar 'se n é par, n+1 é ímpar': supomos que n+1 é par → chegamos a q = k + 1/2, que não é inteiro → contradição" }
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+const state = {
+  scores: { pot: { correct: 0, answered: 0 }, log: { correct: 0, answered: 0 } },
+  currentSubject: 'pot'
+};
+
+// ══════════════════════════════════════════════════════════════
+// BUILD EXERCISES
+// ══════════════════════════════════════════════════════════════
+function buildExercises(list, containerId, subject) {
+  const container = document.getElementById(containerId);
+  list.forEach((ex, idx) => {
+    const card = document.createElement('div');
+    card.className = 'exercise';
+    card.id = `${subject}-ex-${idx}`;
+    card.innerHTML = `
+      <div class="exercise-header">
+        <div class="exercise-num">${idx+1}</div>
+        <div class="exercise-text">${ex.q}</div>
+      </div>
+      <div class="options">
+        ${ex.opts.map((o,i) => `
+          <div class="option" onclick="selectOption(this,'${subject}',${idx},${i})" data-idx="${i}">
+            <span class="option-letter">${['A','B','C','D'][i]}</span>
+            <span>${o}</span>
+          </div>`).join('')}
+      </div>
+      <button class="check-btn" onclick="checkAnswer('${subject}',${idx})" disabled>Verificar</button>
+      <div class="feedback" id="${subject}-fb-${idx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOption(el, subject, exIdx, optIdx) {
+  const card = document.getElementById(`${subject}-ex-${exIdx}`);
+  if (card.dataset.answered) return;
+  card.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  card.dataset.selected = optIdx;
+  card.querySelector('.check-btn').disabled = false;
+}
+
+function checkAnswer(subject, exIdx) {
+  const list = subject === 'pot' ? exercisesPot : exercisesLog;
+  const ex = list[exIdx];
+  const card = document.getElementById(`${subject}-ex-${exIdx}`);
+  if (card.dataset.answered) return;
+  card.dataset.answered = true;
+
+  const selected = parseInt(card.dataset.selected);
+  const isCorrect = selected === ex.answer;
+
+  state.scores[subject].answered++;
+  if (isCorrect) state.scores[subject].correct++;
+
+  card.querySelectorAll('.option').forEach((o, i) => {
+    if (i === ex.answer) o.classList.add('correct');
+    else if (i === selected && !isCorrect) o.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`${subject}-fb-${exIdx}`);
+  fb.className = `feedback ${isCorrect ? 'correct' : 'wrong'} show`;
+  fb.textContent = isCorrect ? '✓ Correto! Boa resposta.' : `✗ Incorreto. A resposta certa é a alternativa ${['A','B','C','D'][ex.answer]}.`;
+  card.querySelector('.check-btn').disabled = true;
+
+  updateScore();
+}
+
+function updateScore() {
+  const s = state.scores[state.currentSubject];
+  document.getElementById('score-num').textContent = s.correct;
+  document.getElementById('score-total').textContent = `/${s.answered}`;
+  const pct = s.answered ? (s.correct / s.answered * 100) : 0;
+  document.getElementById('score-fill').style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════════════════════════
+// BUILD GABARITO
+// ══════════════════════════════════════════════════════════════
+function buildGabarito(list, containerId) {
+  const container = document.getElementById(containerId);
+  list.forEach((ex, idx) => {
+    const card = document.createElement('div');
+    card.className = 'gabarito-card';
+    const stepsHtml = ex.explain.map((step, si) => `
+      <div class="step">
+        <div class="step-num">${si+1}</div>
+        <div class="step-text"><strong>${step.s}:</strong> ${step.t}</div>
+      </div>`).join('');
+    card.innerHTML = `
+      <div class="gabarito-header" onclick="toggleGab(this)">
+        <div class="gabarito-num">${idx+1}</div>
+        <div class="gabarito-q">${ex.q.substring(0, 70)}${ex.q.length > 70 ? '...' : ''}</div>
+        <div class="gabarito-answer">${['A','B','C','D'][ex.answer]}</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="gabarito-body">
+        <p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem">
+          <strong>Resposta correta: ${['A','B','C','D'][ex.answer]}) ${ex.opts[ex.answer]}</strong>
+        </p>
+        ${stepsHtml}
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+function toggleGab(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ══════════════════════════════════════════════════════════════
+// TAB / SUBJECT SWITCHING
+// ══════════════════════════════════════════════════════════════
+function showTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${name}`).classList.add('active');
+  document.querySelectorAll('nav button').forEach((b, i) => {
+    b.classList.toggle('active', ['conteudo','exercicios','gabarito'][i] === name);
+  });
+}
+
+function showSubject(subj) {
+  state.currentSubject = subj;
+
+  const titleMap = { pot: 'Potenciação', log: 'Lógica Matemática' };
+  document.getElementById('exer-title').textContent = `Exercícios: ${titleMap[subj]}`;
+
+  // exercises
+  document.getElementById('exer-pot').style.display = subj === 'pot' ? '' : 'none';
+  document.getElementById('exer-log').style.display = subj === 'log' ? '' : 'none';
+  document.querySelectorAll('#panel-exercicios .subject-tab').forEach((b, i) => {
+    b.classList.toggle('active', ['pot','log'][i] === subj);
+  });
+  updateScore();
+}
+
+function showGabarito(subj) {
+  const titleMap = { pot: 'Potenciação', log: 'Lógica Matemática' };
+  document.getElementById('gab-title').textContent = `Gabarito Comentado: ${titleMap[subj]}`;
+
+  document.getElementById('gab-pot').style.display = subj === 'pot' ? '' : 'none';
+  document.getElementById('gab-log').style.display = subj === 'log' ? '' : 'none';
+  document.querySelectorAll('#panel-gabarito .subject-tab').forEach((b, i) => {
+    b.classList.toggle('active', ['pot','log'][i] === subj);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+buildExercises(exercisesPot, 'exer-pot', 'pot');
+buildExercises(exercisesLog, 'exer-log', 'log');
+buildGabarito(exercisesPot, 'gab-pot');
+buildGabarito(exercisesLog, 'gab-log');
+</script>
+</body>
+</html>
